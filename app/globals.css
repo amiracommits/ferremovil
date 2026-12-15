@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Paleta de marca: no usar estos valores directamente fuera de este archivo. */
+  --brand-background: #092328;
+  --brand-title: #8bbb92;
+  --brand-label: #12544f;
+  --brand-field: #2a835f;
+
+  /* Tokens semánticos de interfaz. */
+  --background: var(--brand-background);
+  --foreground: #f4f8f5;
+  --surface: #10353a;
+  --surface-elevated: #164249;
+  --title: var(--brand-title);
+  --text-muted: #b7c9c4;
+  --label: var(--brand-label);
+  --field: var(--brand-field);
+  --field-hover: #32996f;
+  --border: #376066;
+  --focus: var(--brand-title);
+  --on-label: #f4f8f5;
+  --on-field: #ffffff;
+  --warning: #f59e0b;
+  --on-warning: var(--brand-background);
+
+  --ui-radius-sm: 0.5rem;
+  --ui-radius-md: 0.75rem;
+  --ui-radius-lg: 1rem;
+  --content-max-width: 80rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-title: var(--title);
+  --color-muted: var(--text-muted);
+  --color-label: var(--label);
+  --color-field: var(--field);
+  --color-field-hover: var(--field-hover);
+  --color-border: var(--border);
+  --color-focus: var(--focus);
+  --color-on-label: var(--on-label);
+  --color-on-field: var(--on-field);
+  --color-warning: var(--warning);
+  --color-on-warning: var(--on-warning);
+
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-width: 20rem;
+  background: var(--background);
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--brand-title);
+  color: var(--brand-background);
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  color: var(--title);
+  text-wrap: balance;
+}
+
+:where(p, li) {
+  text-wrap: pretty;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+:where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea
+) {
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-sm);
+  background: var(--field);
+  color: var(--on-field);
+}
+
+:where(input, textarea)::placeholder {
+  color: color-mix(in srgb, var(--on-field) 72%, transparent);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+:where(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

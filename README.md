@@ -1,5 +1,14 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Runtime
+
+Este proyecto utiliza Node.js 22. Con `nvm` instalado, ejecuta:
+
+```bash
+nvm install
+nvm use
+```
+
 ## Getting Started
 
 First, run the development server:
