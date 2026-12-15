@@ -1,0 +1,35 @@
+name: Supabase healthcheck
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Read healthcheck row
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${SUPABASE_URL:?Falta SUPABASE_URL}"
+          : "${SUPABASE_PUBLISHABLE_KEY:?Falta SUPABASE_PUBLISHABLE_KEY}"
+
+          result=$(curl --fail --silent --show-error \
+            --connect-timeout 5 --max-time 15 --retry 2 \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/ops_healthcheck?select=id&id=eq.1&limit=1")
+
+          if ! jq -e '. == [{"id":1}]' >/dev/null <<< "$result"; then
+            echo "::error::Supabase no devolvió la fila de prueba."
+            exit 1
+          fi
+
+          echo "Supabase OK: se leyó la fila de prueba."
